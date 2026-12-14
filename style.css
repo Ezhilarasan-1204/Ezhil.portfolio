@@ -1,0 +1,334 @@
+
+/* =========================
+   ROOT COLORS
+========================= */
+
+:root {
+    --bg: #101419;
+    --panel: #181f27;
+    --text: #edf2f7;
+    --muted: #aab6c4;
+    --accent: #83d9c5;
+    --border: #303b46;
+}
+
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span,
+h1 span {
+    color: var(--accent);
+}
+
+#links {
+    display: flex;
+    gap: 24px;
+}
+
+#links a {
+    color: var(--muted);
+}
+
+#links a:hover,
+#links a.active {
+    color: var(--accent);
+}
+
+#menu {
+    display: none;
+    background: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 24px;
+    border-radius: 6px;
+}
+
+
+/* =========================
+   COMMON SECTION STYLES
+========================= */
+
+section {
+    padding: 85px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* =========================
+   HOME SECTION
+========================= */
+
+.hero {
+    min-height: 95vh;
+    padding-top: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   HEADINGS AND PARAGRAPHS
+========================= */
+
+h1 {
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.1;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.25;
+    margin: 12px 0 24px;
+}
+
+h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+p {
+    color: var(--muted);
+    max-width: 760px;
+}
+
+
+/* =========================
+   PROFILE MONOGRAM
+========================= */
+
+img {
+    flex-shrink: 0;
+    width: 430px;
+    height: 500px;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 10%;
+    display: grid;
+
+}
+/* img{
+   width: 40px;
+   height: 50px;
+   
+} */
+
+/* =========================
+   BUTTON CONTAINER
+========================= */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   BUTTON STYLES
+========================= */
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 11px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+
+/* =========================
+   GRID LAYOUT
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 18px;
+    margin: 25px 0;
+}
+
+
+/* =========================
+   PROJECT AND SKILL CARDS
+========================= */
+
+article {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+article p {
+    margin: 8px 0;
+}
+.ezh{
+    color:skyblue;
+}
+
+/* =========================
+   SMALL TEXT AND NOTES
+========================= */
+
+small,
+.note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   FOOTER SECTION
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 760px) {
+
+    #menu {
+        display: block;
+    }
+
+    #links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--panel);
+        padding: 20px 5%;
+        flex-direction: column;
+    }
+
+    #links.open {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 85vh;
+    }
+
+    .monogram {
+        width: 140px;
+        font-size: 48px;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
